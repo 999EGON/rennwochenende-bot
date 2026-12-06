@@ -32,6 +32,7 @@
 
 # --- IMSA WeatherTech SportsCar Championship 2027 ------------------------
 # Quelle: IMSA-Pressemitteilung 19.03.2026 (u. a. speedsport.com). Saison 2026 ist beendet.
+# Abgeglichen am 06.12.2026: noch keine offiziellen Session-Zeitpläne (auch nicht für Daytona).
 
 [[rennen]]
 serie     = "IMSA"
@@ -89,13 +90,15 @@ zeitzone  = "America/Toronto"
 datum_von = "2027-07-09"
 datum_bis = "2027-07-11"
 
+# Termin verschoben (ursprünglich 29.07.–01.08.): Quelle roadamerica.com, Meldung vom 25.08.2026
+# „IMSA, Road America Announce New Date for 2027 Motul Endurance SportsCar Grand Prix“
 [[rennen]]
 serie     = "IMSA"
 name      = "Road America"
 strecke   = "Road America"
 zeitzone  = "America/Chicago"
-datum_von = "2027-07-29"
-datum_bis = "2027-08-01"
+datum_von = "2027-08-05"
+datum_bis = "2027-08-08"
 
 [[rennen]]
 serie     = "IMSA"
