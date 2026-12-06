@@ -99,6 +99,31 @@ Kosten: Bei einem **öffentlichen** Repository sind GitHub Actions unbegrenzt ko
 Repository würde der tägliche Lauf das kostenlose Kontingent von 2.000 Minuten pro Monat
 voraussichtlich überschreiten.
 
+### Zweiter Auslöser (empfohlen)
+GitHub garantiert geplante Läufe nicht: Am 06.12.2026 kam von 05:16 bis nach dem Rennstart
+gar kein Lauf, die Rennerinnerung fiel aus. Deshalb startet zusätzlich ein externer Dienst
+([cron-job.org](https://cron-job.org), kostenlos) den Workflow alle 15 Minuten. Kommen beide
+Auslöser, stört das nicht: `gepostet.json` verhindert doppelte Nachrichten.
+
+1. **Token anlegen:** GitHub → Settings → Developer settings → **Fine-grained personal access
+   tokens** → Generate new token. Name z. B. „rennwochenende-ausloeser“, Ablauf z. B. 1 Jahr,
+   *Repository access*: **Only select repositories** → nur dieses Repo,
+   *Permissions → Repository → Actions*: **Read and write**. Sonst nichts. Token kopieren.
+   Der Token kann nur Workflows dieses einen Repos starten, nicht den Code ändern.
+2. **Cronjob anlegen** bei cron-job.org (kostenloses Konto) → *Create cronjob*:
+   - URL: `https://api.github.com/repos/999EGON/rennwochenende-bot/actions/workflows/session-erinnerungen.yml/dispatches`
+   - Zeitplan: alle 15 Minuten (Minuten 0, 15, 30, 45)
+   - *Advanced* → Request method **POST**, Request body: `{"ref":"main"}`
+   - Headers:
+     - `Accept`: `application/vnd.github+json`
+     - `Authorization`: `Bearer <dein Token>`
+     - `X-GitHub-Api-Version`: `2022-11-28`
+     - `User-Agent`: `rennwochenende-ausloeser`
+   - Speichern und *Test run*: Antwort **204** = alles richtig. Im Repo unter Actions erscheint
+     ein Lauf mit dem Auslöser „workflow_dispatch“.
+3. **Vor Ablauf des Tokens** einen neuen anlegen und im Cronjob ersetzen (GitHub schickt vorher
+   eine Mail).
+
 ## Rennen eintragen (`rennen.toml`)
 ```toml
 [[rennen]]

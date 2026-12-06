@@ -90,6 +90,18 @@ Stand: 05.11.2026. Für die Einrichtung durch den Menschen siehe `README.md`.
   die erfolgreichen Läufe davor/danach, also ein Startfehler auf GitHub-Seite. Nicht behebbar.
 - Alle anderen Läufe seit dem Fix sind grün.
 
+## Update 06.12.2026: Zweiter, externer Auslöser
+
+- Live beobachtet: GitHub startete von 06.12. 04:16 UTC bis nach 13:00 UTC **keinen** geplanten
+  Lauf → Erinnerung für das Rennen in Abu Dhabi fiel aus (alle anderen Sessions kamen).
+- Lösung (Wunsch des Nutzers): **cron-job.org** ruft alle 15 min
+  `POST /repos/999EGON/rennwochenende-bot/actions/workflows/session-erinnerungen.yml/dispatches`
+  mit `{"ref":"main"}` auf. Token: fine-grained PAT, nur dieses Repo, nur *Actions: Read and write*.
+  Token und Konto legt der Nutzer selbst an (nie von Agenten eingeben/auslesen). Anleitung im README.
+- Kein Code geändert: `workflow_dispatch` gab es schon; Doppel-Posts verhindert `gepostet.json`,
+  zusätzliche Läufe reihen sich in die `concurrency`-Gruppe ein.
+- Externe Läufe erkennt man in `gh run list` am Event `workflow_dispatch`.
+
 ## Ziel des Projekts (Wünsche des Nutzers)
 
 Der Nutzer (deutschsprachig, Zeitzone Europe/Berlin) wollte einen Discord-Bot, der:
