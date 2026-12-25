@@ -418,7 +418,7 @@ def session_zeile(s: Session) -> str:
 
 
 def uebersicht(events: list[Event], start: datetime, leer_posten: bool) -> dict | None:
-    kopf = f"## 🏁 Rennwochenende {zeitraum_text(start)}\n*Alle Zeiten in Berliner Zeit*"
+    kopf = f"## 🏁 Rennwochenende {zeitraum_text(start)}"
     if not events:
         if not leer_posten:
             return None
@@ -445,7 +445,7 @@ def erinnerung(e: Event, s: Session, laeuft_bereits: bool = False) -> dict:
     unix = int(s.start.timestamp())
     tag = WOCHENTAGE[s.start.weekday()]
     zeilen = [
-        f"🕒 **{tag} {s.start:%d.%m.} · {s.start:%H:%M} Uhr** (Berliner Zeit)",
+        f"🕒 **{tag} {s.start:%d.%m.} · {s.start:%H:%M} Uhr**",
         # Discord zeigt das als „in 30 Minuten“ bzw. „vor 20 Minuten“ an
         f"🟢 **Läuft bereits** – gestartet <t:{unix}:R>" if laeuft_bereits
         else f"⏳ Start <t:{unix}:R>",
