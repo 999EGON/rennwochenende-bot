@@ -8,9 +8,9 @@ Rennwochenende-Bot für Discord
 
 Alle Uhrzeiten in Berliner Zeit.
 
-- Formel 1: wird automatisch über die freie Jolpica-F1-API geladen.
+- Formel 1: wird automatisch über die freie Jolpica-F1-API geladen (Ersatz: rennen.toml).
 - FIA WEC: wird automatisch von fiawec.com geladen (strukturierte Daten der Rennseiten).
-- IMSA, GT World Challenge: kommen aus der Datei rennen.toml.
+- IMSA, GT World Challenge, 24h Nürburgring: kommen aus der Datei rennen.toml.
 
 Benötigt nur Python 3.11+ (keine zusätzlichen Pakete).
 
@@ -56,6 +56,7 @@ SERIEN = {
     "WEC":  {"name": "FIA WEC",            "emoji": "🏆", "farbe": 0x00A3E0},
     "IMSA": {"name": "IMSA",               "emoji": "🇺🇸", "farbe": 0x1B365D},
     "GTWC": {"name": "GT World Challenge", "emoji": "🏁", "farbe": 0xF5A800},
+    "24H":  {"name": "24h-Rennen",         "emoji": "🌙", "farbe": 0x2E7D32},
 }
 
 # F1-Sessions aus der API -> Anzeigename, ist_training
@@ -87,6 +88,17 @@ STANDARD_RENNDAUER = 180     # Rennen ohne Stundenangabe im Namen
 USER_AGENT = "rennwochenende-bot/1.2 (Discord-Webhook-Skript)"
 WEC_BASIS = "https://www.fiawec.com"
 
+# fiawec.com gibt alle Zeiten in ORTSZEIT der Strecke an, stempelt sie aber immer mit dem
+# europäischen Offset (z. B. Fuji "11:00+02:00", gemeint ist 11:00 in Japan). Deshalb zählt nur
+# die Uhrzeit, die Zeitzone kommt aus dem Land der Strecke ("Fuji, JPN").
+WEC_ZEITZONEN = {
+    "QAT": "Asia/Qatar", "BHR": "Asia/Bahrain", "JPN": "Asia/Tokyo", "BRA": "America/Sao_Paulo",
+    "USA": "America/Chicago",  # Austin; für andere US-Strecken hier anpassen
+    "GBR": "Europe/London", "FRA": "Europe/Paris", "BEL": "Europe/Brussels",
+    "ITA": "Europe/Rome", "DEU": "Europe/Berlin", "GER": "Europe/Berlin",
+    "PRT": "Europe/Lisbon", "POR": "Europe/Lisbon", "ESP": "Europe/Madrid",
+}
+
 # WEC-Session-Namen (englisch von fiawec.com) -> deutsch
 WEC_UEBERSETZUNG = [
     (r"^Free Practice (\d+)$", r"FP\1"),
@@ -110,6 +122,7 @@ class Event:
     name: str
     strecke: str = ""
     sessions: list[Session] = field(default_factory=list)
+    aus_datei: bool = False  # True = aus rennen.toml (siehe f1_quelle_waehlen)
 
     @property
     def erster_start(self) -> datetime:
@@ -186,6 +199,16 @@ def _wec_eventname_deutsch(name: str) -> str:
     return name
 
 
+def _wec_zeitzone(adresse: str, slug: str) -> ZoneInfo | None:
+    """'Fuji, JPN' -> Asia/Tokyo. None = Land unbekannt."""
+    land = str(adresse).rsplit(",", 1)[-1].strip().upper()
+    if land not in WEC_ZEITZONEN:
+        print(f"⚠️  WEC {slug}: Zeitzone für '{land}' unbekannt – bitte in WEC_ZEITZONEN ergänzen. "
+              f"Zeiten gelten bis dahin als unbestätigt.", file=sys.stderr)
+        return None
+    return ZoneInfo(WEC_ZEITZONEN[land])
+
+
 def wec_events(jahre: set[int]) -> list[Event]:
     """WEC-Rennen der angegebenen Jahre automatisch von fiawec.com.
 
@@ -214,11 +237,15 @@ def wec_events(jahre: set[int]) -> list[Event]:
             if daten is None:
                 continue
             eventname = re.sub(r"^WEC\s+|\s+\d{4}$", "", daten["name"]).strip()
+            ort = daten.get("location") or {}
+            tz = _wec_zeitzone(ort.get("address", ""), slug)
             roh = []
             for sub in daten["subEvent"]:
                 if "Cancelled" in sub.get("eventStatus", ""):
                     continue
                 start = datetime.fromisoformat(sub["startDate"])
+                if tz:  # Uhrzeit ist Ortszeit, der Offset der Quelle ist falsch
+                    start = start.replace(tzinfo=tz)
                 roh.append((_wec_session_name(sub["name"], eventname), start))
         except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError) as e:
             print(f"⚠️  WEC-Rennen {slug} konnte nicht gelesen werden: {e}", file=sys.stderr)
@@ -232,9 +259,12 @@ def wec_events(jahre: set[int]) -> list[Event]:
         for name, start in roh:
             uhr = start.time()
             platzhalter = uhr in (time(0, 0), time(12, 0)) and haeufigkeit.get(uhr, 0) > 1
-            sessions.append(Session(name, start.astimezone(BERLIN),
+            # Platzhalter behalten ihren Kalendertag, statt durch die Umrechnung zu verrutschen
+            berlin = (datetime.combine(start.date(), time(12, 0), BERLIN) if platzhalter
+                      else start.astimezone(BERLIN))
+            sessions.append(Session(name, berlin,
                                     training=name.startswith(("FP", "Warm-up")),
-                                    bestaetigt=not platzhalter))
+                                    bestaetigt=not platzhalter and tz is not None))
         if sessions:
             strecke = daten.get("location", {}).get("name", "")
             events.append(Event("WEC", _wec_eventname_deutsch(eventname), strecke, sessions))
@@ -262,7 +292,8 @@ def datei_events(pfad: Path) -> list[Event]:
                 continue
             lokal = datetime.strptime(s["start"], "%Y-%m-%d %H:%M").replace(tzinfo=tz)
             dauer = int(s["dauer"]) if "dauer" in s else None
-            sessions.append(Session(s["name"], lokal.astimezone(BERLIN), dauer=dauer))
+            sessions.append(Session(s["name"], lokal.astimezone(BERLIN),
+                                    training=s["name"].startswith("FP"), dauer=dauer))
         if not sessions and "datum_bis" in eintrag:
             # Nur Termin des Wochenendes bekannt, noch kein Zeitplan
             von = date.fromisoformat(str(eintrag.get("datum_von", eintrag["datum_bis"])))
@@ -273,8 +304,22 @@ def datei_events(pfad: Path) -> list[Event]:
         if not sessions:
             continue
         events.append(Event(eintrag["serie"].upper(), eintrag["name"],
-                            eintrag.get("strecke", ""), sessions))
+                            eintrag.get("strecke", ""), sessions, aus_datei=True))
     return events
+
+
+def f1_quelle_waehlen(events: list[Event]) -> list[Event]:
+    """F1 kann aus der API und (als Ersatz) aus rennen.toml kommen. Pro Jahr gilt nur eine Quelle:
+    die API, sobald dort alle Uhrzeiten stehen, sonst die Datei."""
+    def jahr(e: Event) -> int:
+        return max(s.start for s in e.sessions).year
+
+    datei_jahre = {jahr(e) for e in events if e.serie == "F1" and e.aus_datei}
+    api = [e for e in events if e.serie == "F1" and not e.aus_datei]
+    api_jahre = {jahr(e) for e in api}
+    unvollstaendig = {jahr(e) for e in api if not all(s.bestaetigt for s in e.sessions)}
+    datei_gilt = {j for j in datei_jahre if j not in api_jahre or j in unvollstaendig}
+    return [e for e in events if e.serie != "F1" or e.aus_datei == (jahr(e) in datei_gilt)]
 
 
 def alle_events(von: datetime, bis: datetime, datei: Path) -> list[Event]:
@@ -289,7 +334,7 @@ def alle_events(von: datetime, bis: datetime, datei: Path) -> list[Event]:
             events += laden()
         except Exception as e:  # bewusst breit: eine kaputte Quelle darf die anderen nicht stoppen
             print(f"⚠️  Quelle {name} übersprungen ({type(e).__name__}: {e})", file=sys.stderr)
-    return events
+    return f1_quelle_waehlen(events)
 
 
 def filtern(events: list[Event], von: datetime, bis: datetime,

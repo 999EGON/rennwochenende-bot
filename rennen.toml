@@ -1,10 +1,10 @@
-# Rennkalender für IMSA und GT World Challenge
+# Rennkalender für IMSA und GT World Challenge (und F1 2027 als Ersatz)
 # ------------------------------------------------
 # Formel 1 und FIA WEC lädt der Bot automatisch – hier nur die anderen Serien eintragen.
 # (Ein WEC-Eintrag hier würde zusätzlich zum automatischen Import erscheinen.
 #  Automatischen WEC-Import abschalten: WEC_AUTOMATISCH: "nein" in den Workflows.)
 #
-# serie     = "IMSA" oder "GTWC" (oder "WEC", s. o.)
+# serie     = "IMSA", "GTWC" oder "24H" (oder "WEC", s. o.)
 # zeitzone  = Zeitzone, in der du die Zeiten unten einträgst. Am einfachsten:
 #             die Ortszeit der Strecke so, wie sie im offiziellen Zeitplan steht
 #             (z. B. "America/New_York", "Europe/Brussels").
@@ -30,17 +30,363 @@
 # dann kommt für jede Session eine eigene Erinnerung mit Ping.
 # Eine Session nur mit Datum ("JJJJ-MM-TT") geht auch – sie gilt dann ebenfalls als unbestätigt.
 
+# --- Formel 1 2027 -----------------------------------------------------------
+# Quelle: formula1.com/en/racing/2027/<land> (strukturierte Daten, Zeiten in UTC), Stand 25.12.2026.
+# Nur Ersatz, solange die Jolpica-API 2027 noch keine (vollständigen) Uhrzeiten liefert. Sobald sie
+# das tut, nimmt der Bot für dieses Jahr automatisch nur noch die API – nichts erscheint doppelt.
+
+[[rennen]]
+serie     = "F1"
+name      = "Bahrain GP"
+strecke   = "Bahrain International Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-03-12 11:30" },
+  { name = "Sprint-Qualifying", start = "2027-03-12 15:30" },
+  { name = "Sprint", start = "2027-03-13 12:00" },
+  { name = "Qualifying", start = "2027-03-13 16:00" },
+  { name = "Rennen", start = "2027-03-14 15:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Saudi Arabian GP"
+strecke   = "Jeddah Corniche Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-03-19 13:30" },
+  { name = "FP2", start = "2027-03-19 17:00" },
+  { name = "FP3", start = "2027-03-20 13:30" },
+  { name = "Qualifying", start = "2027-03-20 17:00" },
+  { name = "Rennen", start = "2027-03-21 18:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Australian GP"
+strecke   = "Albert Park Grand Prix Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-04-02 01:30" },
+  { name = "Sprint-Qualifying", start = "2027-04-02 05:30" },
+  { name = "Sprint", start = "2027-04-03 01:00" },
+  { name = "Qualifying", start = "2027-04-03 05:00" },
+  { name = "Rennen", start = "2027-04-04 05:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Japanese GP"
+strecke   = "Suzuka Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-04-09 02:30" },
+  { name = "Sprint-Qualifying", start = "2027-04-09 06:30" },
+  { name = "Sprint", start = "2027-04-10 02:00" },
+  { name = "Qualifying", start = "2027-04-10 06:00" },
+  { name = "Rennen", start = "2027-04-11 06:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Chinese GP"
+strecke   = "Shanghai International Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-04-16 05:30" },
+  { name = "FP2", start = "2027-04-16 09:00" },
+  { name = "FP3", start = "2027-04-17 04:30" },
+  { name = "Qualifying", start = "2027-04-17 08:00" },
+  { name = "Rennen", start = "2027-04-18 07:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Miami GP"
+strecke   = "Miami International Autodrome"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-04-30 17:30" },
+  { name = "FP2", start = "2027-04-30 21:00" },
+  { name = "FP3", start = "2027-05-01 16:30" },
+  { name = "Qualifying", start = "2027-05-01 20:00" },
+  { name = "Rennen", start = "2027-05-02 20:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Canadian GP"
+strecke   = "Circuit Gilles Villeneuve"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-05-21 16:30" },
+  { name = "Sprint-Qualifying", start = "2027-05-21 20:30" },
+  { name = "Sprint", start = "2027-05-22 16:00" },
+  { name = "Qualifying", start = "2027-05-22 20:00" },
+  { name = "Rennen", start = "2027-05-23 19:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Monaco GP"
+strecke   = "Circuit de Monaco"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-06-04 10:30" },
+  { name = "Sprint-Qualifying", start = "2027-06-04 14:30" },
+  { name = "Sprint", start = "2027-06-05 10:00" },
+  { name = "Qualifying", start = "2027-06-05 14:00" },
+  { name = "Rennen", start = "2027-06-06 13:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Portuguese GP"
+strecke   = "Autódromo Internacional do Algarve"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-06-18 12:30" },
+  { name = "FP2", start = "2027-06-18 16:00" },
+  { name = "FP3", start = "2027-06-19 11:30" },
+  { name = "Qualifying", start = "2027-06-19 15:00" },
+  { name = "Rennen", start = "2027-06-20 14:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "British GP"
+strecke   = "Silverstone Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-07-02 11:30" },
+  { name = "Sprint-Qualifying", start = "2027-07-02 15:30" },
+  { name = "Sprint", start = "2027-07-03 11:00" },
+  { name = "Qualifying", start = "2027-07-03 15:00" },
+  { name = "Rennen", start = "2027-07-04 14:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Austrian GP"
+strecke   = "Red Bull Ring"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-07-09 11:30" },
+  { name = "FP2", start = "2027-07-09 15:00" },
+  { name = "FP3", start = "2027-07-10 10:30" },
+  { name = "Qualifying", start = "2027-07-10 14:00" },
+  { name = "Rennen", start = "2027-07-11 13:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Belgian GP"
+strecke   = "Circuit de Spa-Francorchamps"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-07-23 11:30" },
+  { name = "FP2", start = "2027-07-23 15:00" },
+  { name = "FP3", start = "2027-07-24 10:30" },
+  { name = "Qualifying", start = "2027-07-24 14:00" },
+  { name = "Rennen", start = "2027-07-25 13:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Hungarian GP"
+strecke   = "Hungaroring"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-07-30 11:30" },
+  { name = "FP2", start = "2027-07-30 15:00" },
+  { name = "FP3", start = "2027-07-31 10:30" },
+  { name = "Qualifying", start = "2027-07-31 14:00" },
+  { name = "Rennen", start = "2027-08-01 13:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Italian GP"
+strecke   = "Autodromo Nazionale di Monza"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-09-03 10:30" },
+  { name = "Sprint-Qualifying", start = "2027-09-03 14:30" },
+  { name = "Sprint", start = "2027-09-04 10:00" },
+  { name = "Qualifying", start = "2027-09-04 14:00" },
+  { name = "Rennen", start = "2027-09-05 13:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Spanish GP"
+strecke   = "Madring"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-09-10 11:30" },
+  { name = "FP2", start = "2027-09-10 15:00" },
+  { name = "FP3", start = "2027-09-11 10:30" },
+  { name = "Qualifying", start = "2027-09-11 14:00" },
+  { name = "Rennen", start = "2027-09-12 13:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Azerbaijan GP"
+strecke   = "Baku City Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-09-24 08:30" },
+  { name = "FP2", start = "2027-09-24 12:00" },
+  { name = "FP3", start = "2027-09-25 08:30" },
+  { name = "Qualifying", start = "2027-09-25 12:00" },
+  { name = "Rennen", start = "2027-09-26 11:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Turkish GP"
+strecke   = "Istanbul Park"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-10-01 10:30" },
+  { name = "FP2", start = "2027-10-01 14:00" },
+  { name = "FP3", start = "2027-10-02 09:30" },
+  { name = "Qualifying", start = "2027-10-02 13:00" },
+  { name = "Rennen", start = "2027-10-03 12:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Singapore GP"
+strecke   = "Marina Bay Street Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-10-08 09:30" },
+  { name = "FP2", start = "2027-10-08 13:00" },
+  { name = "FP3", start = "2027-10-09 09:30" },
+  { name = "Qualifying", start = "2027-10-09 13:00" },
+  { name = "Rennen", start = "2027-10-10 12:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "United States GP"
+strecke   = "Circuit of the Americas"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-10-22 17:30" },
+  { name = "FP2", start = "2027-10-22 21:00" },
+  { name = "FP3", start = "2027-10-23 17:30" },
+  { name = "Qualifying", start = "2027-10-23 21:00" },
+  { name = "Rennen", start = "2027-10-24 20:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Mexico City GP"
+strecke   = "Autódromo Hermanos Rodríguez"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-10-29 17:30" },
+  { name = "FP2", start = "2027-10-29 21:00" },
+  { name = "FP3", start = "2027-10-30 17:30" },
+  { name = "Qualifying", start = "2027-10-30 21:00" },
+  { name = "Rennen", start = "2027-10-31 20:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Brazilian GP"
+strecke   = "Autódromo José Carlos Pace"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-11-05 14:30" },
+  { name = "Sprint-Qualifying", start = "2027-11-05 18:30" },
+  { name = "Sprint", start = "2027-11-06 14:00" },
+  { name = "Qualifying", start = "2027-11-06 18:00" },
+  { name = "Rennen", start = "2027-11-07 17:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Las Vegas GP"
+strecke   = "Las Vegas Strip Street Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-11-19 00:30" },
+  { name = "FP2", start = "2027-11-19 04:00" },
+  { name = "FP3", start = "2027-11-20 00:30" },
+  { name = "Qualifying", start = "2027-11-20 04:00" },
+  { name = "Rennen", start = "2027-11-21 04:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Qatar GP"
+strecke   = "Lusail International Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-12-03 13:30" },
+  { name = "Sprint-Qualifying", start = "2027-12-03 17:30" },
+  { name = "Sprint", start = "2027-12-04 14:00" },
+  { name = "Qualifying", start = "2027-12-04 18:00" },
+  { name = "Rennen", start = "2027-12-05 16:00" },
+]
+
+[[rennen]]
+serie     = "F1"
+name      = "Abu Dhabi GP"
+strecke   = "Yas Marina Circuit"
+zeitzone  = "UTC"
+sessions  = [
+  { name = "FP1", start = "2027-12-10 09:30" },
+  { name = "Sprint-Qualifying", start = "2027-12-10 13:30" },
+  { name = "Sprint", start = "2027-12-11 10:00" },
+  { name = "Qualifying", start = "2027-12-11 14:00" },
+  { name = "Rennen", start = "2027-12-12 13:00" },
+]
+
+# --- 24h-Rennen Nürburgring 2027 -----------------------------------------------
+# Zeiten: 24h-rennen.de/zeitplan, Stand 25.12.2026. Prolog und Qualifiers bewusst nicht eingetragen.
+# Die 24h von Spa stehen unten bei GT World Challenge Europe.
+[[rennen]]
+serie     = "24H"
+name      = "24 Stunden vom Nürburgring"
+strecke   = "Nürburgring Nordschleife"
+zeitzone  = "Europe/Berlin"
+sessions  = [
+  { name = "Qualifying 1",                       start = "2027-05-27 13:15", dauer = 120 },
+  { name = "Qualifying 2 (Nacht)",               start = "2027-05-27 20:00", dauer = 210 },
+  { name = "Top-Qualifying 1",                   start = "2027-05-28 10:15", dauer = 30 },
+  { name = "Top-Qualifying 2",                   start = "2027-05-28 11:05", dauer = 30 },
+  { name = "Qualifying 3 (ohne Top-Quali-Autos)", start = "2027-05-28 12:00", dauer = 65 },
+  { name = "Top-Qualifying 3",                   start = "2027-05-28 13:35", dauer = 60 },
+  { name = "Warm-up",                            start = "2027-05-29 10:00", dauer = 60 },
+  { name = "Rennen",                             start = "2027-05-29 15:00", dauer = 1440 },
+]
+
 # --- IMSA WeatherTech SportsCar Championship 2027 ------------------------
 # Quelle: IMSA-Pressemitteilung 19.03.2026 (u. a. speedsport.com). Saison 2026 ist beendet.
-# Abgeglichen am 06.12.2026: noch keine offiziellen Session-Zeitpläne (auch nicht für Daytona).
+# Abgeglichen am 25.12.2026: offizieller Zeitplan bisher nur für Daytona.
 
+# Zeiten: daytonainternationalspeedway.com/weekend-schedule, Stand 25.12.2026 (Ortszeit).
+# FP3 beginnt mit 15 min nur für Bronze-Fahrer, ab 11:20 alle Klassen.
 [[rennen]]
 serie     = "IMSA"
 name      = "24 Stunden von Daytona"
 strecke   = "Daytona International Speedway"
 zeitzone  = "America/New_York"
-datum_von = "2027-01-28"
-datum_bis = "2027-01-31"
+sessions  = [
+  { name = "FP1",                 start = "2027-01-28 09:55", dauer = 90 },
+  { name = "Qualifying GTD",      start = "2027-01-28 14:10", dauer = 15 },
+  { name = "Qualifying GTD Pro",  start = "2027-01-28 14:30", dauer = 15 },
+  { name = "Qualifying LMP2",     start = "2027-01-28 14:50", dauer = 15 },
+  { name = "Qualifying GTP",      start = "2027-01-28 15:10", dauer = 15 },
+  { name = "FP2 (Nachttraining)", start = "2027-01-28 18:15", dauer = 90 },
+  { name = "FP3",                 start = "2027-01-29 11:05", dauer = 75 },
+  { name = "Rennen",              start = "2027-01-30 13:40", dauer = 1440 },
+]
 
 [[rennen]]
 serie     = "IMSA"

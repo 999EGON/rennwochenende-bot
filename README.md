@@ -1,13 +1,15 @@
 # 🏁 Rennwochenende-Bot für Discord
 
 Postet jeden **Donnerstagabend** automatisch, welche Rennen am kommenden Wochenende
-laufen – Formel 1, WEC, IMSA und GT World Challenge – mit allen Zeiten in **Berliner Zeit**.
+laufen – Formel 1, WEC, IMSA, GT World Challenge und 24h Nürburgring – mit allen Zeiten in **Berliner Zeit**.
 
 - **Formel 1** wird automatisch geladen (Jolpica-API: Trainings, Sprint, Qualifying, Rennen).
+  Solange die API ein Jahr noch nicht kennt, gelten die F1-Einträge aus `rennen.toml` (2027 ist
+  eingetragen). Danach schaltet der Bot von selbst auf die API um, doppelt kommt nichts.
 - **FIA WEC** wird automatisch von fiawec.com geladen (alle Sessions inkl. Hyperpole).
   Solange die WEC noch keine Uhrzeiten veröffentlicht hat, steht in der Übersicht
   „Zeit folgt“ und es kommt (noch) keine Erinnerung.
-- **IMSA, GT World Challenge** trägst du in `rennen.toml` ein. Für diese Serien gibt
+- **IMSA, GT World Challenge, 24h Nürburgring** trägst du in `rennen.toml` ein. Für diese Serien gibt
   es keine freie, zuverlässige Schnittstelle. Du kannst die Zeiten einfach in Ortszeit
   der Strecke eintragen, der Bot rechnet sie selbst um.
 

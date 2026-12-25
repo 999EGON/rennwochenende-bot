@@ -102,6 +102,23 @@ Stand: 05.11.2026. Für die Einrichtung durch den Menschen siehe `README.md`.
   zusätzliche Läufe reihen sich in die `concurrency`-Gruppe ein.
 - Externe Läufe erkennt man in `gh run list` am Event `workflow_dispatch`.
 
+## Update 25.12.2026: Termine 2027 eingetragen, WEC-Zeitzonen korrigiert
+
+- **F1 2027** (24 Rennen, 120 Sessions) steht als Ersatz in `rennen.toml`, weil Jolpica 2027 noch leer
+  ist. Quelle: JSON-LD auf `formula1.com/en/racing/2027/<land>` (echte UTC-Zeiten), abgeglichen mit
+  der offiziellen Ortszeit-Tabelle. `f1_quelle_waehlen()`: pro Jahr nur eine Quelle, die API sobald
+  dort alle Uhrzeiten stehen, sonst die Datei. Namen wie bei Jolpica („Bahrain GP“), damit
+  `gepostet.json` beim Wechsel keine Doppel-Posts zulässt. Zeitänderungen bis dahin von Hand nachziehen.
+- **IMSA Daytona** mit allen Sessions (daytonainternationalspeedway.com/weekend-schedule; Seite
+  sperrt curl mit 403, im Browser lesbar). Roar-Test (22.–24.01.) bewusst nicht eingetragen.
+- **WEC-Fehler behoben:** fiawec.com liefert Ortszeiten mit falschem europäischem Offset (Fuji 2026
+  „11:00+02:00“, tatsächlich 11:00 JST). Jetzt Zeitzone nach Land (`WEC_ZEITZONEN`); unbekanntes
+  Land → unbestätigt + Warnung. Beim Monza-Rennen 2026 fiel das nicht auf.
+- **24h Nürburgring** (Wunsch des Nutzers) als eigene Serie `24H` mit allen Sessions (24h-rennen.de/zeitplan).
+  Die **24h Spa** laufen unter GTWC Europe, 24.–27.06., Uhrzeiten noch nicht veröffentlicht
+  (nachsehen: 24hoursofspa.com/programme).
+- GTWC 2027: alle 23 Termine stimmen, noch keine Uhrzeiten. IMSA ab Sebring ebenso.
+
 ## Ziel des Projekts (Wünsche des Nutzers)
 
 Der Nutzer (deutschsprachig, Zeitzone Europe/Berlin) wollte einen Discord-Bot, der:
